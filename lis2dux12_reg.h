@@ -49,10 +49,10 @@ extern "C" {
 #define DRV_LITTLE_ENDIAN 1234
 #define DRV_BIG_ENDIAN    4321
 
-/** if _BYTE_ORDER is not defined, choose the endianness of your architecture
-  * by uncommenting the define which fits your platform endianness
-  */
-//#define DRV_BYTE_ORDER    DRV_BIG_ENDIAN
+/* Default to little endian when compiler byte-order macros
+ * are unavailable. Define DRV_BYTE_ORDER externally to select
+ * a different byte order.
+ */
 #define DRV_BYTE_ORDER    DRV_LITTLE_ENDIAN
 
 #else /* defined __BYTE_ORDER__ */
@@ -1939,126 +1939,9 @@ typedef struct
   *
   */
 
-typedef union
-{
-  lis2dux12_pin_ctrl_t    pin_ctrl;
-  lis2dux12_wake_up_dur_ext_t    wake_up_dur_ext;
-  lis2dux12_who_am_i_t    who_am_i;
-  lis2dux12_ctrl1_t    ctrl1;
-  lis2dux12_ctrl2_t    ctrl2;
-  lis2dux12_ctrl3_t    ctrl3;
-  lis2dux12_ctrl4_t    ctrl4;
-  lis2dux12_ctrl5_t    ctrl5;
-  lis2dux12_fifo_ctrl_t    fifo_ctrl;
-  lis2dux12_fifo_wtm_t    fifo_wtm;
-  lis2dux12_interrupt_cfg_t    interrupt_cfg;
-  lis2dux12_sixd_t    sixd;
-  lis2dux12_wake_up_ths_t    wake_up_ths;
-  lis2dux12_wake_up_dur_t    wake_up_dur;
-  lis2dux12_free_fall_t    free_fall;
-  lis2dux12_md1_cfg_t    md1_cfg;
-  lis2dux12_md2_cfg_t    md2_cfg;
-  lis2dux12_wake_up_src_t    wake_up_src;
-  lis2dux12_tap_src_t    tap_src;
-  lis2dux12_sixd_src_t    sixd_src;
-  lis2dux12_all_int_src_t    all_int_src;
-  lis2dux12_status_register_t    status;
-  lis2dux12_fifo_status1_t    fifo_status1;
-  lis2dux12_fifo_status2_t    fifo_status2;
-  lis2dux12_out_x_l_t    out_x_l;
-  lis2dux12_out_x_h_t    out_x_h;
-  lis2dux12_out_y_l_t    out_y_l;
-  lis2dux12_out_y_h_t    out_y_h;
-  lis2dux12_out_z_l_t    out_z_l;
-  lis2dux12_out_z_h_t    out_z_h;
-  lis2dux12_out_t_l_t    out_t_l;
-  lis2dux12_out_t_h_t    out_t_h;
-  lis2dux12_self_test_t    self_test;
-  lis2dux12_i3c_if_ctrl_t    i3c_if_ctrl;
-  lis2dux12_emb_func_status_mainpage_t    emb_func_status_mainpage;
-  lis2dux12_fsm_status_mainpage_t    fsm_status_mainpage;
-  lis2dux12_mlc_status_mainpage_t    mlc_status_mainpage;
-  lis2dux12_sleep_t    sleep;
-  lis2dux12_en_device_config_t    en_device_config;
-  lis2dux12_func_cfg_access_t    func_cfg_access;
-  lis2dux12_fifo_data_out_tag_t    fifo_data_out_tag;
-  lis2dux12_fifo_data_out_x_l_t    fifo_data_out_x_l;
-  lis2dux12_fifo_data_out_x_h_t    fifo_data_out_x_h;
-  lis2dux12_fifo_data_out_y_l_t    fifo_data_out_y_l;
-  lis2dux12_fifo_data_out_y_h_t    fifo_data_out_y_h;
-  lis2dux12_fifo_data_out_z_l_t    fifo_data_out_z_l;
-  lis2dux12_fifo_data_out_z_h_t    fifo_data_out_z_h;
-  lis2dux12_fifo_batch_dec_t    fifo_batch_dec;
-  lis2dux12_tap_cfg0_t    tap_cfg0;
-  lis2dux12_tap_cfg1_t    tap_cfg1;
-  lis2dux12_tap_cfg2_t    tap_cfg2;
-  lis2dux12_tap_cfg3_t    tap_cfg3;
-  lis2dux12_tap_cfg4_t    tap_cfg4;
-  lis2dux12_tap_cfg5_t    tap_cfg5;
-  lis2dux12_tap_cfg6_t    tap_cfg6;
-  lis2dux12_timestamp0_t    timestamp0;
-  lis2dux12_timestamp1_t    timestamp1;
-  lis2dux12_timestamp2_t    timestamp2;
-  lis2dux12_timestamp3_t    timestamp3;
-  lis2dux12_page_sel_t    page_sel;
-  lis2dux12_emb_func_en_a_t    emb_func_en_a;
-  lis2dux12_emb_func_en_b_t    emb_func_en_b;
-  lis2dux12_emb_func_exec_status_t    emb_func_exec_status;
-  lis2dux12_page_address_t    page_address;
-  lis2dux12_page_value_t    page_value;
-  lis2dux12_emb_func_int1_t    emb_func_int1;
-  lis2dux12_fsm_int1_t    fsm_int1;
-  lis2dux12_mlc_int1_t    mlc_int1;
-  lis2dux12_emb_func_int2_t    emb_func_int2;
-  lis2dux12_fsm_int2_t    fsm_int2;
-  lis2dux12_mlc_int2_t    mlc_int2;
-  lis2dux12_emb_func_status_t    emb_func_status;
-  lis2dux12_fsm_status_t    fsm_status;
-  lis2dux12_mlc_status_t    mlc_status;
-  lis2dux12_page_rw_t    page_rw;
-  lis2dux12_emb_func_fifo_en_t    emb_func_fifo_en;
-  lis2dux12_fsm_enable_t    fsm_enable;
-  lis2dux12_fsm_long_counter_l_t    fsm_long_counter_l;
-  lis2dux12_fsm_long_counter_h_t    fsm_long_counter_h;
-  lis2dux12_int_ack_mask_t    int_ack_mask;
-  lis2dux12_fsm_outs1_t    fsm_outs1;
-  lis2dux12_fsm_outs2_t    fsm_outs2;
-  lis2dux12_fsm_outs3_t    fsm_outs3;
-  lis2dux12_fsm_outs4_t    fsm_outs4;
-  lis2dux12_fsm_outs5_t    fsm_outs5;
-  lis2dux12_fsm_outs6_t    fsm_outs6;
-  lis2dux12_fsm_outs7_t    fsm_outs7;
-  lis2dux12_fsm_outs8_t    fsm_outs8;
-  lis2dux12_step_counter_l_t    step_counter_l;
-  lis2dux12_step_counter_h_t    step_counter_h;
-  lis2dux12_emb_func_src_t    emb_func_src;
-  lis2dux12_emb_func_init_a_t    emb_func_init_a;
-  lis2dux12_emb_func_init_b_t    emb_func_init_b;
-  lis2dux12_mlc1_src_t    mlc1_src;
-  lis2dux12_mlc2_src_t    mlc2_src;
-  lis2dux12_mlc3_src_t    mlc3_src;
-  lis2dux12_mlc4_src_t    mlc4_src;
-  lis2dux12_fsm_odr_t    fsm_odr;
-  lis2dux12_mlc_odr_t    mlc_odr;
-  lis2dux12_fsm_lc_timeout_l_t    fsm_lc_timeout_l;
-  lis2dux12_fsm_lc_timeout_h_t    fsm_lc_timeout_h;
-  lis2dux12_fsm_programs_t    fsm_programs;
-  lis2dux12_fsm_start_add_l_t    fsm_start_add_l;
-  lis2dux12_fsm_start_add_h_t    fsm_start_add_h;
-  lis2dux12_pedo_cmd_reg_t    pedo_cmd_reg;
-  lis2dux12_pedo_deb_steps_conf_t    pedo_deb_steps_conf;
-  lis2dux12_pedo_sc_deltat_l_t    pedo_sc_deltat_l;
-  lis2dux12_pedo_sc_deltat_h_t    pedo_sc_deltat_h;
-  lis2dux12_t_sensitivity_l_t    t_sensitivity_l;
-  lis2dux12_t_sensitivity_h_t    t_sensitivity_h;
-  lis2dux12_smart_power_ctrl_t   smart_power_ctrl;
-  bitwise_t    bitwise;
-  uint8_t    byte;
-} lis2dux12_reg_t;
-
-#ifndef __weak
-#define __weak __attribute__((weak))
-#endif /* __weak */
+#ifndef LIS2DUX12_WEAK
+#define LIS2DUX12_WEAK __attribute__((weak))
+#endif /* LIS2DUX12_WEAK */
 
 /**
   * @addtogroup  Interfaces_Functions
@@ -2071,7 +1954,7 @@ typedef union
  * and write device registers connected on a standard bus.
  * The driver keeps offering a default implementation based on function
  * pointers to read/write routines for backward compatibility.
- * The __weak directive allows the final application to overwrite
+ * The LIS2DUX12_WEAK macro allows the final application to overwrite
  * them with a custom implementation.
  */
 
@@ -2100,7 +1983,7 @@ int32_t lis2dux12_read_reg(const stmdev_ctx_t *ctx, uint8_t reg,
   *
   */
 int32_t lis2dux12_write_reg(const stmdev_ctx_t *ctx, uint8_t reg,
-                            uint8_t *data,
+                            const uint8_t *data,
                             uint16_t len);
 
 /**
@@ -2581,7 +2464,7 @@ int32_t lis2dux12_get_fsm_wr_ctrl_en(const stmdev_ctx_t *ctx, uint8_t *val);
   * @retval          interface status (MANDATORY: return 0 -> no Error)
   *
   */
-int32_t lis2dux12_ln_pg_write(const stmdev_ctx_t *ctx, uint16_t address, uint8_t *buf, uint8_t len);
+int32_t lis2dux12_ln_pg_write(const stmdev_ctx_t *ctx, uint16_t address, const uint8_t *buf, uint8_t len);
 
 /**
   * @brief  Read buffer in a page.
@@ -3601,7 +3484,7 @@ typedef struct
   *
   */
 int32_t lis2dux12_set_fsm_enable(const stmdev_ctx_t *ctx,
-                                 lis2dux12_emb_fsm_enable_t *val);
+                                 const lis2dux12_emb_fsm_enable_t *val);
 
 /**
   * @brief  Embedded final state machine functions mode.[get]
@@ -3643,8 +3526,7 @@ int32_t lis2dux12_get_long_cnt(const stmdev_ctx_t *ctx, uint16_t *val);
   * @param  val      register FSM_STATUS_MAINPAGE
   *
   */
-int32_t lis2dux12_get_fsm_status(const stmdev_ctx_t *ctx,
-                                 lis2dux12_fsm_status_mainpage_t *val);
+int32_t lis2dux12_get_fsm_status(const stmdev_ctx_t *ctx, uint8_t *val);
 
 /**
   * @brief  FSM output registers.[get]
@@ -3850,8 +3732,7 @@ int32_t lis2dux12_get_mlc(const stmdev_ctx_t *ctx, lis2dux12_mlc_mode_t *val);
   * @param  val      register MLC_STATUS_MAINPAGE
   *
   */
-int32_t lis2dux12_get_mlc_status(const stmdev_ctx_t *ctx,
-                                 lis2dux12_mlc_status_mainpage_t *val);
+int32_t lis2dux12_get_mlc_status(const stmdev_ctx_t *ctx, uint8_t *val);
 
 /**
   * @brief  prgsens_out: [get] Output value of all MLCx decision trees.
