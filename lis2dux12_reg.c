@@ -22,10 +22,7 @@
 int32_t __weak lis2dux12_read_reg(const stmdev_ctx_t *ctx, uint8_t reg, uint8_t *data,
                                   uint16_t len)
 {
-  if (ctx == NULL)
-  {
-    return -1;
-  }
+  if (ctx == NULL) { return -1; }
 
   return ctx->read_reg(ctx->handle, reg, data, len);
 }
@@ -33,10 +30,7 @@ int32_t __weak lis2dux12_read_reg(const stmdev_ctx_t *ctx, uint8_t reg, uint8_t 
 int32_t __weak lis2dux12_write_reg(const stmdev_ctx_t *ctx, uint8_t reg, uint8_t *data,
                                    uint16_t len)
 {
-  if (ctx == NULL)
-  {
-    return -1;
-  }
+  if (ctx == NULL) { return -1; }
 
   return ctx->write_reg(ctx->handle, reg, data, len);
 }
@@ -66,7 +60,7 @@ float_t lis2dux12_from_lsb_to_celsius(int16_t lsb)
   return ((float_t)lsb / 355.5f) + 25.0f;
 }
 
-int32_t lis2dux12_device_id_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_device_id(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   int32_t ret = 0;
 
@@ -75,7 +69,7 @@ int32_t lis2dux12_device_id_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-int32_t lis2dux12_init_set(const stmdev_ctx_t *ctx)
+int32_t lis2dux12_set_init(const stmdev_ctx_t *ctx)
 {
   lis2dux12_ctrl1_t ctrl1 = {0};
   lis2dux12_ctrl4_t ctrl4 = {0};
@@ -83,10 +77,7 @@ int32_t lis2dux12_init_set(const stmdev_ctx_t *ctx)
 
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_CTRL1, (uint8_t *)&ctrl1, 1);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_CTRL4, (uint8_t *)&ctrl4, 1);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   ctrl4.bdu = PROPERTY_ENABLE;
   ctrl1.if_add_inc = PROPERTY_ENABLE;
@@ -102,7 +93,7 @@ int32_t lis2dux12_init_set(const stmdev_ctx_t *ctx)
   return ret;
 }
 
-int32_t lis2dux12_embedded_state_set(const stmdev_ctx_t *ctx, uint8_t state)
+int32_t lis2dux12_set_embedded_state(const stmdev_ctx_t *ctx, uint8_t state)
 {
   int32_t ret = 0;
   lis2dux12_ctrl4_t ctrl4 = {0};
@@ -164,10 +155,7 @@ int32_t lis2dux12_reboot(const stmdev_ctx_t *ctx)
 
   } while (cnt++ < 5U);
 
-  if (cnt >= 5U)
-  {
-    ret = -1;  /* boot procedure failed */
-  }
+  if (cnt >= 5U) { ret = -1; } /* boot procedure failed */
 
 exit:
   return ret;
@@ -212,28 +200,19 @@ int32_t lis2dux12_sw_reset(const stmdev_ctx_t *ctx)
     }
 
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_CTRL1, (uint8_t *)&ctrl1, 1);
-    if (ret != 0)
-    {
-      break;
-    }
+    if (ret != 0) { break; }
 
     /* sw-reset procedure ended correctly */
-    if (ctrl1.sw_reset == 0U)
-    {
-      break;
-    }
+    if (ctrl1.sw_reset == 0U) { break; }
   } while (cnt++ < 5U);
 
-  if (cnt >= 5U)
-  {
-    ret = -1;  /* sw-reset procedure failed */
-  }
+  if (cnt >= 5U) { ret = -1; } /* sw-reset procedure failed */
 
 exit:
   return ret;
 }
 
-int32_t lis2dux12_status_get(const stmdev_ctx_t *ctx, lis2dux12_status_t *val)
+int32_t lis2dux12_get_status(const stmdev_ctx_t *ctx, lis2dux12_status_t *val)
 {
   lis2dux12_status_register_t status_register = {0};
   lis2dux12_ctrl1_t ctrl1 = {0};
@@ -255,7 +234,7 @@ int32_t lis2dux12_status_get(const stmdev_ctx_t *ctx, lis2dux12_status_t *val)
   return ret;
 }
 
-int32_t lis2dux12_embedded_status_get(const stmdev_ctx_t *ctx, lis2dux12_embedded_status_t *val)
+int32_t lis2dux12_get_embedded_status(const stmdev_ctx_t *ctx, lis2dux12_embedded_status_t *val)
 {
   lis2dux12_emb_func_status_mainpage_t status = {0};
   int32_t ret = 0;
@@ -272,7 +251,7 @@ int32_t lis2dux12_embedded_status_get(const stmdev_ctx_t *ctx, lis2dux12_embedde
   return ret;
 }
 
-int32_t lis2dux12_data_ready_mode_set(const stmdev_ctx_t *ctx, lis2dux12_data_ready_mode_t val)
+int32_t lis2dux12_set_data_ready_mode(const stmdev_ctx_t *ctx, lis2dux12_data_ready_mode_t val)
 {
   lis2dux12_ctrl1_t ctrl1 = {0};
   int32_t ret = 0;
@@ -288,17 +267,14 @@ int32_t lis2dux12_data_ready_mode_set(const stmdev_ctx_t *ctx, lis2dux12_data_re
   return ret;
 }
 
-int32_t lis2dux12_data_ready_mode_get(const stmdev_ctx_t *ctx, lis2dux12_data_ready_mode_t *val)
+int32_t lis2dux12_get_data_ready_mode(const stmdev_ctx_t *ctx, lis2dux12_data_ready_mode_t *val)
 {
   lis2dux12_ctrl1_t ctrl1 = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_CTRL1, (uint8_t *)&ctrl1, 1);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   switch ((ctrl1.drdy_pulsed))
   {
@@ -317,17 +293,14 @@ int32_t lis2dux12_data_ready_mode_get(const stmdev_ctx_t *ctx, lis2dux12_data_re
   return ret;
 }
 
-int32_t lis2dux12_mode_set(const stmdev_ctx_t *ctx, const lis2dux12_md_t *val)
+int32_t lis2dux12_set_mode(const stmdev_ctx_t *ctx, const lis2dux12_md_t *val)
 {
   lis2dux12_ctrl3_t ctrl3 = {0};
   lis2dux12_ctrl5_t ctrl5 = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_CTRL5, (uint8_t *)&ctrl5, 1);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   ctrl5.odr = (uint8_t)val->odr & 0xFU;
   ctrl5.fs = (uint8_t)val->fs & 0x03U;
@@ -435,7 +408,7 @@ int32_t lis2dux12_mode_set(const stmdev_ctx_t *ctx, const lis2dux12_md_t *val)
   return ret;
 }
 
-int32_t lis2dux12_mode_get(const stmdev_ctx_t *ctx, lis2dux12_md_t *val)
+int32_t lis2dux12_get_mode(const stmdev_ctx_t *ctx, lis2dux12_md_t *val)
 {
   lis2dux12_ctrl3_t ctrl3 = {0};
   lis2dux12_ctrl5_t ctrl5 = {0};
@@ -444,10 +417,7 @@ int32_t lis2dux12_mode_get(const stmdev_ctx_t *ctx, lis2dux12_md_t *val)
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_CTRL5, (uint8_t *)&ctrl5, 1);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_CTRL3, (uint8_t *)&ctrl3, 1);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   switch (ctrl5.odr)
   {
@@ -539,7 +509,7 @@ int32_t lis2dux12_mode_get(const stmdev_ctx_t *ctx, lis2dux12_md_t *val)
   return ret;
 }
 
-int32_t lis2dux12_temp_disable_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_temp_disable(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_self_test_t temp = {0};
   int32_t ret = 0;
@@ -555,7 +525,7 @@ int32_t lis2dux12_temp_disable_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-int32_t lis2dux12_temp_disable_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_temp_disable(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_self_test_t temp = {0};
   int32_t ret = 0;
@@ -601,7 +571,7 @@ int32_t lis2dux12_exit_deep_power_down(const stmdev_ctx_t *ctx)
   return ret;
 }
 
-int32_t lis2dux12_disable_hard_reset_from_cs_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_disable_hard_reset_from_cs(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_fifo_ctrl_t fifo_ctrl = {0};
   int32_t ret = 0;
@@ -616,7 +586,7 @@ int32_t lis2dux12_disable_hard_reset_from_cs_set(const stmdev_ctx_t *ctx, uint8_
   return ret;
 }
 
-int32_t lis2dux12_disable_hard_reset_from_cs_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_disable_hard_reset_from_cs(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_fifo_ctrl_t fifo_ctrl = {0};
   int32_t ret = 0;
@@ -647,7 +617,7 @@ int32_t lis2dux12_trigger_sw(const stmdev_ctx_t *ctx, const lis2dux12_md_t *md)
   return ret;
 }
 
-int32_t lis2dux12_all_sources_get(const stmdev_ctx_t *ctx, lis2dux12_all_sources_t *val)
+int32_t lis2dux12_get_all_sources(const stmdev_ctx_t *ctx, lis2dux12_all_sources_t *val)
 {
   lis2dux12_status_register_t status = {0};
   int32_t ret = 0;
@@ -665,10 +635,7 @@ int32_t lis2dux12_all_sources_get(const stmdev_ctx_t *ctx, lis2dux12_all_sources
     ret += lis2dux12_read_reg(ctx, LIS2DUX12_WAKE_UP_SRC, (uint8_t *)&wu_src, 1);
     ret += lis2dux12_read_reg(ctx, LIS2DUX12_TAP_SRC, (uint8_t *)&tap_src, 1);
 
-    if (ret != 0)
-    {
-      return ret;
-    }
+    if (ret != 0) { return ret; }
 
     val->six_d    = sixd_src.d6d_ia;
     val->six_d_xl = sixd_src.xl;
@@ -694,7 +661,7 @@ int32_t lis2dux12_all_sources_get(const stmdev_ctx_t *ctx, lis2dux12_all_sources
   return ret;
 }
 
-int32_t lis2dux12_xl_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *md,
+int32_t lis2dux12_get_xl_data(const stmdev_ctx_t *ctx, const lis2dux12_md_t *md,
                               lis2dux12_xl_data_t *data)
 {
   uint8_t buff[6] = {0};
@@ -704,10 +671,7 @@ int32_t lis2dux12_xl_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *md,
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_OUT_X_L, buff, 6);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   /* acceleration conversion */
   j = 0U;
@@ -738,7 +702,7 @@ int32_t lis2dux12_xl_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *md,
   return ret;
 }
 
-int32_t lis2dux12_outt_data_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_outt_data(const stmdev_ctx_t *ctx,
                                 lis2dux12_outt_data_t *data)
 {
   uint8_t buff[2] = {0};
@@ -746,10 +710,7 @@ int32_t lis2dux12_outt_data_get(const stmdev_ctx_t *ctx,
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_OUT_T_L, buff, 2);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   data->heat.raw = (int16_t)(buff[0] | ((uint16_t)buff[1U] << 8));
   /* temperature conversion */
@@ -758,7 +719,7 @@ int32_t lis2dux12_outt_data_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_self_test_sign_set(const stmdev_ctx_t *ctx, lis2dux12_xl_self_test_t val)
+int32_t lis2dux12_set_self_test_sign(const stmdev_ctx_t *ctx, lis2dux12_xl_self_test_t val)
 {
   lis2dux12_ctrl3_t ctrl3 = {0};
   lis2dux12_wake_up_dur_t wkup_dur = {0};
@@ -766,10 +727,7 @@ int32_t lis2dux12_self_test_sign_set(const stmdev_ctx_t *ctx, lis2dux12_xl_self_
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_CTRL3, (uint8_t *)&ctrl3, 1);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_WAKE_UP_DUR, (uint8_t *)&wkup_dur, 1);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   switch (val)
   {
@@ -831,7 +789,7 @@ int32_t lis2dux12_self_test_stop(const stmdev_ctx_t *ctx)
   return ret;
 }
 
-int32_t lis2dux12_i3c_configure_set(const stmdev_ctx_t *ctx, const lis2dux12_i3c_cfg_t *val)
+int32_t lis2dux12_set_i3c_configure(const stmdev_ctx_t *ctx, const lis2dux12_i3c_cfg_t *val)
 {
   lis2dux12_i3c_if_ctrl_t i3c_cfg = {0};
   int32_t ret = 0;
@@ -849,17 +807,14 @@ int32_t lis2dux12_i3c_configure_set(const stmdev_ctx_t *ctx, const lis2dux12_i3c
   return ret;
 }
 
-int32_t lis2dux12_i3c_configure_get(const stmdev_ctx_t *ctx, lis2dux12_i3c_cfg_t *val)
+int32_t lis2dux12_get_i3c_configure(const stmdev_ctx_t *ctx, lis2dux12_i3c_cfg_t *val)
 {
   lis2dux12_i3c_if_ctrl_t i3c_cfg = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_I3C_IF_CTRL, (uint8_t *)&i3c_cfg, 1);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   val->drstdaa_en = i3c_cfg.dis_drstdaa;
   val->asf_on = i3c_cfg.asf_on;
@@ -887,7 +842,7 @@ int32_t lis2dux12_i3c_configure_get(const stmdev_ctx_t *ctx, lis2dux12_i3c_cfg_t
   return ret;
 }
 
-int32_t lis2dux12_mem_bank_set(const stmdev_ctx_t *ctx, lis2dux12_mem_bank_t val)
+int32_t lis2dux12_set_mem_bank(const stmdev_ctx_t *ctx, lis2dux12_mem_bank_t val)
 {
   lis2dux12_func_cfg_access_t func_cfg_access = {0};
   int32_t ret = 0;
@@ -923,7 +878,7 @@ exit:
   return ret;
 }
 
-int32_t lis2dux12_mem_bank_get(const stmdev_ctx_t *ctx, lis2dux12_mem_bank_t *val)
+int32_t lis2dux12_get_mem_bank(const stmdev_ctx_t *ctx, lis2dux12_mem_bank_t *val)
 {
   lis2dux12_func_cfg_access_t func_cfg_access = {0};
   int32_t ret = 0;
@@ -941,10 +896,7 @@ int32_t lis2dux12_mem_bank_get(const stmdev_ctx_t *ctx, lis2dux12_mem_bank_t *va
   {
     /* MAIN page */
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_FUNC_CFG_ACCESS, (uint8_t *)&func_cfg_access, 1);
-    if (ret != 0)
-    {
-      goto exit;
-    }
+    if (ret != 0) { goto exit; }
 
     /* save register in private data */
     ((lis2dux12_priv_t *)ctx->priv_data)->func_cfg_access_main = func_cfg_access;
@@ -969,7 +921,7 @@ exit:
   return ret;
 }
 
-int32_t lis2dux12_fsm_wr_ctrl_en_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_fsm_wr_ctrl_en(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_func_cfg_access_t func_cfg_access = {0};
   int32_t ret = 0;
@@ -1005,7 +957,7 @@ exit:
   return ret;
 }
 
-int32_t lis2dux12_fsm_wr_ctrl_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_fsm_wr_ctrl_en(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_func_cfg_access_t func_cfg_access = {0};
   int32_t ret = 0;
@@ -1023,10 +975,7 @@ int32_t lis2dux12_fsm_wr_ctrl_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
   {
     /* MAIN page */
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_FUNC_CFG_ACCESS, (uint8_t *)&func_cfg_access, 1);
-    if (ret != 0)
-    {
-      goto exit;
-    }
+    if (ret != 0) { goto exit; }
 
     /* save register in private data */
     ((lis2dux12_priv_t *)ctx->priv_data)->func_cfg_access_main = func_cfg_access;
@@ -1051,7 +1000,7 @@ int32_t lis2dux12_ln_pg_write(const stmdev_ctx_t *ctx, uint16_t address, uint8_t
   msb = ((uint8_t)(address >> 8) & 0x0FU);
   lsb = (uint8_t)address & 0xFFU;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret != 0)
   {
     goto exit;
@@ -1059,20 +1008,14 @@ int32_t lis2dux12_ln_pg_write(const stmdev_ctx_t *ctx, uint16_t address, uint8_t
 
   /* page write */
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
-  if (ret != 0)
-  {
-    goto exit;
-  }
+  if (ret != 0) { goto exit; }
   page_rw.page_read = PROPERTY_DISABLE;
   page_rw.page_write = PROPERTY_ENABLE;
   ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
 
   /* set page num */
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
-  if (ret != 0)
-  {
-    goto exit;
-  }
+  if (ret != 0) { goto exit; }
   page_sel.page_sel = msb & 0x0FU;
   page_sel.not_used0 = 1U; // Default value
   ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
@@ -1092,10 +1035,7 @@ int32_t lis2dux12_ln_pg_write(const stmdev_ctx_t *ctx, uint16_t address, uint8_t
     {
       msb++;
       ret += lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
-      if (ret != 0)
-      {
-        goto exit;
-      }
+      if (ret != 0) { goto exit; }
       page_sel.page_sel = msb & 0x0FU;
       page_sel.not_used0 = 1U; // Default value
       ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
@@ -1117,7 +1057,7 @@ exit:
   page_rw.page_write = PROPERTY_DISABLE;
   ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
@@ -1135,7 +1075,7 @@ int32_t lis2dux12_ln_pg_read(const stmdev_ctx_t *ctx, uint16_t address, uint8_t 
   msb = ((uint8_t)(address >> 8) & 0x0FU);
   lsb = (uint8_t)address & 0xFFU;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret != 0)
   {
     goto exit;
@@ -1143,10 +1083,7 @@ int32_t lis2dux12_ln_pg_read(const stmdev_ctx_t *ctx, uint16_t address, uint8_t 
 
   /* page read */
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
-  if (ret != 0)
-  {
-    goto exit;
-  }
+  if (ret != 0) { goto exit; }
   page_rw.page_read = PROPERTY_ENABLE;
   page_rw.page_write = PROPERTY_DISABLE;
   ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
@@ -1157,10 +1094,7 @@ int32_t lis2dux12_ln_pg_read(const stmdev_ctx_t *ctx, uint16_t address, uint8_t 
 
   /* set page num */
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
-  if (ret != 0)
-  {
-    goto exit;
-  }
+  if (ret != 0) { goto exit; }
   page_sel.page_sel = msb & 0x0FU;
   page_sel.not_used0 = 1U; // Default value
   ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
@@ -1186,10 +1120,7 @@ int32_t lis2dux12_ln_pg_read(const stmdev_ctx_t *ctx, uint16_t address, uint8_t 
 
       /* set page */
       ret += lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
-      if (ret != 0)
-      {
-        goto exit;
-      }
+      if (ret != 0) { goto exit; }
       page_sel.page_sel = msb & 0x0FU;
       page_sel.not_used0 = 1U; // Default value
       ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_SEL, (uint8_t *)&page_sel, 1);
@@ -1211,12 +1142,12 @@ exit:
   page_rw.page_write = PROPERTY_DISABLE;
   ret += lis2dux12_write_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_ext_clk_en_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_ext_clk_en(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_ext_clk_cfg_t clk = {0};
   int32_t ret = 0;
@@ -1232,7 +1163,7 @@ int32_t lis2dux12_ext_clk_en_set(const stmdev_ctx_t *ctx, uint8_t val)
 }
 
 
-int32_t lis2dux12_ext_clk_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_ext_clk_en(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_ext_clk_cfg_t clk = {0};
   int32_t ret = 0;
@@ -1246,7 +1177,7 @@ int32_t lis2dux12_ext_clk_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-int32_t lis2dux12_pin_conf_set(const stmdev_ctx_t *ctx, const lis2dux12_pin_conf_t *val)
+int32_t lis2dux12_set_pin_conf(const stmdev_ctx_t *ctx, const lis2dux12_pin_conf_t *val)
 {
   lis2dux12_pin_ctrl_t pin_ctrl = {0};
   int32_t ret = 0;
@@ -1268,7 +1199,7 @@ int32_t lis2dux12_pin_conf_set(const stmdev_ctx_t *ctx, const lis2dux12_pin_conf
   return ret;
 }
 
-int32_t lis2dux12_pin_conf_get(const stmdev_ctx_t *ctx, lis2dux12_pin_conf_t *val)
+int32_t lis2dux12_get_pin_conf(const stmdev_ctx_t *ctx, lis2dux12_pin_conf_t *val)
 {
   lis2dux12_pin_ctrl_t pin_ctrl = {0};
   int32_t ret = 0;
@@ -1288,7 +1219,7 @@ int32_t lis2dux12_pin_conf_get(const stmdev_ctx_t *ctx, lis2dux12_pin_conf_t *va
   return ret;
 }
 
-int32_t lis2dux12_int_pin_polarity_set(const stmdev_ctx_t *ctx, lis2dux12_int_pin_polarity_t val)
+int32_t lis2dux12_set_int_pin_polarity(const stmdev_ctx_t *ctx, lis2dux12_int_pin_polarity_t val)
 {
   lis2dux12_pin_ctrl_t pin_ctrl = {0};
   int32_t ret = 0;
@@ -1304,17 +1235,14 @@ int32_t lis2dux12_int_pin_polarity_set(const stmdev_ctx_t *ctx, lis2dux12_int_pi
   return ret;
 }
 
-int32_t lis2dux12_int_pin_polarity_get(const stmdev_ctx_t *ctx, lis2dux12_int_pin_polarity_t *val)
+int32_t lis2dux12_get_int_pin_polarity(const stmdev_ctx_t *ctx, lis2dux12_int_pin_polarity_t *val)
 {
   lis2dux12_pin_ctrl_t pin_ctrl = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_PIN_CTRL, (uint8_t *)&pin_ctrl, 1);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   switch ((pin_ctrl.h_lactive))
   {
@@ -1333,7 +1261,7 @@ int32_t lis2dux12_int_pin_polarity_get(const stmdev_ctx_t *ctx, lis2dux12_int_pi
   return ret;
 }
 
-int32_t lis2dux12_spi_mode_set(const stmdev_ctx_t *ctx, lis2dux12_spi_mode val)
+int32_t lis2dux12_set_spi_mode(const stmdev_ctx_t *ctx, lis2dux12_spi_mode val)
 {
   lis2dux12_pin_ctrl_t pin_ctrl = {0};
   int32_t ret = 0;
@@ -1349,16 +1277,13 @@ int32_t lis2dux12_spi_mode_set(const stmdev_ctx_t *ctx, lis2dux12_spi_mode val)
   return ret;
 }
 
-int32_t lis2dux12_spi_mode_get(const stmdev_ctx_t *ctx, lis2dux12_spi_mode *val)
+int32_t lis2dux12_get_spi_mode(const stmdev_ctx_t *ctx, lis2dux12_spi_mode *val)
 {
   lis2dux12_pin_ctrl_t pin_ctrl = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_PIN_CTRL, (uint8_t *)&pin_ctrl, 1);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   switch ((pin_ctrl.sim))
   {
@@ -1377,7 +1302,7 @@ int32_t lis2dux12_spi_mode_get(const stmdev_ctx_t *ctx, lis2dux12_spi_mode *val)
   return ret;
 }
 
-int32_t lis2dux12_pin_int1_route_set(const stmdev_ctx_t *ctx, const lis2dux12_pin_int_route_t *val)
+int32_t lis2dux12_set_pin_int1_route(const stmdev_ctx_t *ctx, const lis2dux12_pin_int_route_t *val)
 {
   lis2dux12_ctrl1_t ctrl1 = {0};
   lis2dux12_ctrl2_t ctrl2 = {0};
@@ -1430,7 +1355,7 @@ int32_t lis2dux12_pin_int1_route_set(const stmdev_ctx_t *ctx, const lis2dux12_pi
   return ret;
 }
 
-int32_t lis2dux12_pin_int1_route_get(const stmdev_ctx_t *ctx, lis2dux12_pin_int_route_t *val)
+int32_t lis2dux12_get_pin_int1_route(const stmdev_ctx_t *ctx, lis2dux12_pin_int_route_t *val)
 {
   lis2dux12_ctrl1_t ctrl1 = {0};
   lis2dux12_ctrl2_t ctrl2 = {0};
@@ -1461,14 +1386,14 @@ int32_t lis2dux12_pin_int1_route_get(const stmdev_ctx_t *ctx, lis2dux12_pin_int_
   return ret;
 }
 
-int32_t lis2dux12_emb_pin_int1_route_set(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_set_emb_pin_int1_route(const stmdev_ctx_t *ctx,
                                          const lis2dux12_emb_pin_int_route_t *val)
 {
   lis2dux12_emb_func_int1_t emb_func_int1 = {0};
   lis2dux12_md1_cfg_t md1_cfg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_INT1, (uint8_t *)&emb_func_int1, 1);
@@ -1483,7 +1408,7 @@ int32_t lis2dux12_emb_pin_int1_route_set(const stmdev_ctx_t *ctx,
 
     ret = lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_INT1, (uint8_t *)&emb_func_int1, 1);
   }
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_MD1_CFG, (uint8_t *)&md1_cfg, 1);
   if (ret == 0)
@@ -1495,13 +1420,13 @@ int32_t lis2dux12_emb_pin_int1_route_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_emb_pin_int1_route_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_emb_pin_int1_route(const stmdev_ctx_t *ctx,
                                          lis2dux12_emb_pin_int_route_t *val)
 {
   lis2dux12_emb_func_int1_t emb_func_int1 = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_INT1, (uint8_t *)&emb_func_int1, 1);
@@ -1514,12 +1439,12 @@ int32_t lis2dux12_emb_pin_int1_route_get(const stmdev_ctx_t *ctx,
     val->step_det = emb_func_int1.int1_step_det;
     val->fsm_lc = emb_func_int1.int1_fsm_lc;
   }
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_pin_int2_route_set(const stmdev_ctx_t *ctx, const lis2dux12_pin_int_route_t *val)
+int32_t lis2dux12_set_pin_int2_route(const stmdev_ctx_t *ctx, const lis2dux12_pin_int_route_t *val)
 {
   lis2dux12_ctrl3_t ctrl3 = {0};
   lis2dux12_md2_cfg_t md2_cfg = {0};
@@ -1559,7 +1484,7 @@ int32_t lis2dux12_pin_int2_route_set(const stmdev_ctx_t *ctx, const lis2dux12_pi
   return ret;
 }
 
-int32_t lis2dux12_pin_int2_route_get(const stmdev_ctx_t *ctx, lis2dux12_pin_int_route_t *val)
+int32_t lis2dux12_get_pin_int2_route(const stmdev_ctx_t *ctx, lis2dux12_pin_int_route_t *val)
 {
   lis2dux12_ctrl3_t ctrl3 = {0};
   lis2dux12_md2_cfg_t md2_cfg = {0};
@@ -1587,14 +1512,14 @@ int32_t lis2dux12_pin_int2_route_get(const stmdev_ctx_t *ctx, lis2dux12_pin_int_
   return ret;
 }
 
-int32_t lis2dux12_emb_pin_int2_route_set(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_set_emb_pin_int2_route(const stmdev_ctx_t *ctx,
                                          const lis2dux12_emb_pin_int_route_t *val)
 {
   lis2dux12_emb_func_int2_t emb_func_int2 = {0};
   lis2dux12_md2_cfg_t md2_cfg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_INT2, (uint8_t *)&emb_func_int2, 1);
@@ -1609,7 +1534,7 @@ int32_t lis2dux12_emb_pin_int2_route_set(const stmdev_ctx_t *ctx,
 
     ret = lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_INT2, (uint8_t *)&emb_func_int2, 1);
   }
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_MD2_CFG, (uint8_t *)&md2_cfg, 1);
   if (ret == 0)
@@ -1621,13 +1546,13 @@ int32_t lis2dux12_emb_pin_int2_route_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_emb_pin_int2_route_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_emb_pin_int2_route(const stmdev_ctx_t *ctx,
                                          lis2dux12_emb_pin_int_route_t *val)
 {
   lis2dux12_emb_func_int2_t emb_func_int2 = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_INT2, (uint8_t *)&emb_func_int2, 1);
@@ -1640,12 +1565,12 @@ int32_t lis2dux12_emb_pin_int2_route_get(const stmdev_ctx_t *ctx,
     val->step_det = emb_func_int2.int2_step_det;
     val->fsm_lc = emb_func_int2.int2_fsm_lc;
   }
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_int_config_set(const stmdev_ctx_t *ctx, const lis2dux12_int_config_t *val)
+int32_t lis2dux12_set_int_config(const stmdev_ctx_t *ctx, const lis2dux12_int_config_t *val)
 {
   lis2dux12_interrupt_cfg_t interrupt_cfg = {0};
   int32_t ret = 0;
@@ -1681,7 +1606,7 @@ int32_t lis2dux12_int_config_set(const stmdev_ctx_t *ctx, const lis2dux12_int_co
   return ret;
 }
 
-int32_t lis2dux12_int_config_get(const stmdev_ctx_t *ctx, lis2dux12_int_config_t *val)
+int32_t lis2dux12_get_int_config(const stmdev_ctx_t *ctx, lis2dux12_int_config_t *val)
 {
   lis2dux12_interrupt_cfg_t interrupt_cfg = {0};
   int32_t ret = 0;
@@ -1710,12 +1635,12 @@ int32_t lis2dux12_int_config_get(const stmdev_ctx_t *ctx, lis2dux12_int_config_t
   return ret;
 }
 
-int32_t lis2dux12_embedded_int_cfg_set(const stmdev_ctx_t *ctx, lis2dux12_embedded_int_config_t val)
+int32_t lis2dux12_set_embedded_int_cfg(const stmdev_ctx_t *ctx, lis2dux12_embedded_int_config_t val)
 {
   lis2dux12_page_rw_t page_rw = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
@@ -1738,18 +1663,17 @@ int32_t lis2dux12_embedded_int_cfg_set(const stmdev_ctx_t *ctx, lis2dux12_embedd
     }
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_embedded_int_cfg_get(const stmdev_ctx_t *ctx,
-                                       lis2dux12_embedded_int_config_t *val)
+int32_t lis2dux12_get_embedded_int_cfg(const stmdev_ctx_t *ctx, lis2dux12_embedded_int_config_t *val)
 {
   lis2dux12_page_rw_t page_rw = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_PAGE_RW, (uint8_t *)&page_rw, 1);
@@ -1767,12 +1691,12 @@ int32_t lis2dux12_embedded_int_cfg_get(const stmdev_ctx_t *ctx,
     }
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fifo_mode_set(const stmdev_ctx_t *ctx, lis2dux12_fifo_mode_t val)
+int32_t lis2dux12_set_fifo_mode(const stmdev_ctx_t *ctx, lis2dux12_fifo_mode_t val)
 {
   lis2dux12_ctrl4_t ctrl4 = {0};
   lis2dux12_fifo_ctrl_t fifo_ctrl = {0};
@@ -1812,7 +1736,7 @@ int32_t lis2dux12_fifo_mode_set(const stmdev_ctx_t *ctx, lis2dux12_fifo_mode_t v
   return ret;
 }
 
-int32_t lis2dux12_fifo_mode_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_mode_t *val)
+int32_t lis2dux12_get_fifo_mode(const stmdev_ctx_t *ctx, lis2dux12_fifo_mode_t *val)
 {
   lis2dux12_ctrl4_t ctrl4 = {0};
   lis2dux12_fifo_ctrl_t fifo_ctrl = {0};
@@ -1847,7 +1771,7 @@ int32_t lis2dux12_fifo_mode_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_mode_t *
   return ret;
 }
 
-int32_t lis2dux12_fifo_watermark_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_fifo_watermark(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_fifo_wtm_t fifo_wtm = {0};
   int32_t ret = 0;
@@ -1863,7 +1787,7 @@ int32_t lis2dux12_fifo_watermark_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-int32_t lis2dux12_fifo_watermark_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_fifo_watermark(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_fifo_wtm_t fifo_wtm = {0};
   int32_t ret = 0;
@@ -1878,7 +1802,7 @@ int32_t lis2dux12_fifo_watermark_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-int32_t lis2dux12_fifo_batch_set(const stmdev_ctx_t *ctx, lis2dux12_fifo_batch_t val)
+int32_t lis2dux12_set_fifo_batch(const stmdev_ctx_t *ctx, lis2dux12_fifo_batch_t val)
 {
   lis2dux12_fifo_batch_dec_t fifo_batch = {0};
   int32_t ret = 0;
@@ -1896,7 +1820,7 @@ int32_t lis2dux12_fifo_batch_set(const stmdev_ctx_t *ctx, lis2dux12_fifo_batch_t
   return ret;
 }
 
-int32_t lis2dux12_fifo_batch_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_batch_t *val)
+int32_t lis2dux12_get_fifo_batch(const stmdev_ctx_t *ctx, lis2dux12_fifo_batch_t *val)
 {
   lis2dux12_fifo_batch_dec_t fifo_batch = {0};
   int32_t ret = 0;
@@ -1912,7 +1836,7 @@ int32_t lis2dux12_fifo_batch_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_batch_t
   return ret;
 }
 
-int32_t lis2dux12_fifo_stop_on_wtm_set(const stmdev_ctx_t *ctx, lis2dux12_fifo_event_t val)
+int32_t lis2dux12_set_fifo_stop_on_wtm(const stmdev_ctx_t *ctx, lis2dux12_fifo_event_t val)
 {
   lis2dux12_fifo_ctrl_t fifo_ctrl = {0};
   int32_t ret = 0;
@@ -1928,7 +1852,7 @@ int32_t lis2dux12_fifo_stop_on_wtm_set(const stmdev_ctx_t *ctx, lis2dux12_fifo_e
   return ret;
 }
 
-int32_t lis2dux12_fifo_stop_on_wtm_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_event_t *val)
+int32_t lis2dux12_get_fifo_stop_on_wtm(const stmdev_ctx_t *ctx, lis2dux12_fifo_event_t *val)
 {
   lis2dux12_fifo_ctrl_t fifo_ctrl = {0};
   int32_t ret = 0;
@@ -1943,7 +1867,7 @@ int32_t lis2dux12_fifo_stop_on_wtm_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_e
   return ret;
 }
 
-int32_t lis2dux12_fifo_data_level_get(const stmdev_ctx_t *ctx, uint16_t *val)
+int32_t lis2dux12_get_fifo_data_level(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff = 0;
   int32_t ret = 0;
@@ -1958,7 +1882,7 @@ int32_t lis2dux12_fifo_data_level_get(const stmdev_ctx_t *ctx, uint16_t *val)
   return ret;
 }
 
-int32_t lis2dux12_fifo_wtm_flag_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_fifo_wtm_flag(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_fifo_status1_t fifo_status1 = {0};
   int32_t ret = 0;
@@ -1973,7 +1897,7 @@ int32_t lis2dux12_fifo_wtm_flag_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-int32_t lis2dux12_fifo_sensor_tag_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_sensor_tag_t *val)
+int32_t lis2dux12_get_fifo_sensor_tag(const stmdev_ctx_t *ctx, lis2dux12_fifo_sensor_tag_t *val)
 {
   lis2dux12_fifo_data_out_tag_t fifo_tag = {0};
   int32_t ret = 0;
@@ -1988,7 +1912,7 @@ int32_t lis2dux12_fifo_sensor_tag_get(const stmdev_ctx_t *ctx, lis2dux12_fifo_se
   return ret;
 }
 
-int32_t lis2dux12_fifo_out_raw_get(const stmdev_ctx_t *ctx, uint8_t *buff)
+int32_t lis2dux12_get_fifo_out_raw(const stmdev_ctx_t *ctx, uint8_t *buff)
 {
   int32_t ret = 0;
 
@@ -1997,7 +1921,7 @@ int32_t lis2dux12_fifo_out_raw_get(const stmdev_ctx_t *ctx, uint8_t *buff)
   return ret;
 }
 
-int32_t lis2dux12_fifo_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *md,
+int32_t lis2dux12_get_fifo_data(const stmdev_ctx_t *ctx, const lis2dux12_md_t *md,
                                 const lis2dux12_fifo_mode_t *fmd,
                                 lis2dux12_fifo_data_t *data)
 {
@@ -2006,21 +1930,15 @@ int32_t lis2dux12_fifo_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *m
   int32_t ret = 0, i = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_FIFO_DATA_OUT_TAG, (uint8_t *)&fifo_tag, 1);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
   data->tag = fifo_tag.tag_sensor;
 
   switch (fifo_tag.tag_sensor)
   {
     case (uint8_t)LIS2DUX12_XL_ONLY_2X_TAG:
       /* A FIFO sample consists of 2X 8-bits 3-axis XL at ODR/2 */
-      ret = lis2dux12_fifo_out_raw_get(ctx, fifo_raw);
-      if (ret != 0)
-      {
-        return ret;
-      }
+      ret = lis2dux12_get_fifo_out_raw(ctx, fifo_raw);
+      if (ret != 0) { return ret; }
       for (i = 0; i < 3; i++)
       {
         data->xl[0].raw[i] = (int16_t)fifo_raw[i] * 256;
@@ -2028,11 +1946,8 @@ int32_t lis2dux12_fifo_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *m
       }
       break;
     case (uint8_t)LIS2DUX12_XL_TEMP_TAG:
-      ret = lis2dux12_fifo_out_raw_get(ctx, fifo_raw);
-      if (ret != 0)
-      {
-        return ret;
-      }
+      ret = lis2dux12_get_fifo_out_raw(ctx, fifo_raw);
+      if (ret != 0) { return ret; }
       if (fmd->xl_only == 0x0U)
       {
         /* A FIFO sample consists of 12-bits 3-axis XL + T at ODR*/
@@ -2052,11 +1967,8 @@ int32_t lis2dux12_fifo_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *m
       }
       break;
     case (uint8_t)LIS2DUX12_TIMESTAMP_TAG:
-      ret = lis2dux12_fifo_out_raw_get(ctx, fifo_raw);
-      if (ret != 0)
-      {
-        return ret;
-      }
+      ret = lis2dux12_get_fifo_out_raw(ctx, fifo_raw);
+      if (ret != 0) { return ret; }
 
       data->cfg_chg.cfg_change = (fifo_raw[0] >> 7) & 0x01U;
       data->cfg_chg.odr = (fifo_raw[0] >> 3) & 0xFU;
@@ -2073,11 +1985,8 @@ int32_t lis2dux12_fifo_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *m
       break;
 
     case (uint8_t)LIS2DUX12_STEP_COUNTER_TAG:
-      ret = lis2dux12_fifo_out_raw_get(ctx, fifo_raw);
-      if (ret != 0)
-      {
-        return ret;
-      }
+      ret = lis2dux12_get_fifo_out_raw(ctx, fifo_raw);
+      if (ret != 0) { return ret; }
 
       data->pedo.steps = fifo_raw[1];
       data->pedo.steps = (data->pedo.steps * 256U) +  fifo_raw[0];
@@ -2125,7 +2034,7 @@ int32_t lis2dux12_fifo_data_get(const stmdev_ctx_t *ctx, const lis2dux12_md_t *m
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_mode_set(const stmdev_ctx_t *ctx, lis2dux12_stpcnt_mode_t val)
+int32_t lis2dux12_set_stpcnt_mode(const stmdev_ctx_t *ctx, lis2dux12_stpcnt_mode_t val)
 {
   lis2dux12_emb_func_en_a_t emb_func_en_a = {0};
   lis2dux12_emb_func_en_b_t emb_func_en_b = {0};
@@ -2133,7 +2042,7 @@ int32_t lis2dux12_stpcnt_mode_set(const stmdev_ctx_t *ctx, lis2dux12_stpcnt_mode
   lis2dux12_pedo_cmd_reg_t pedo_cmd_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_B, (uint8_t *)&emb_func_en_b, 1);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&emb_func_fifo_en, 1);
@@ -2153,35 +2062,32 @@ int32_t lis2dux12_stpcnt_mode_set(const stmdev_ctx_t *ctx, lis2dux12_stpcnt_mode
     ret += lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
-  ret += lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_CMD_REG,
-                              (uint8_t *)&pedo_cmd_reg, 1);
+  ret += lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_CMD_REG, (uint8_t *)&pedo_cmd_reg, 1);
 
   if (ret == 0)
   {
     pedo_cmd_reg.fp_rejection_en = val.false_step_rej;
-    ret += lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_CMD_REG,
-                                 (uint8_t *)&pedo_cmd_reg, 1);
+    ret += lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_CMD_REG, (uint8_t *)&pedo_cmd_reg, 1);
   }
 
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_mode_get(const stmdev_ctx_t *ctx, lis2dux12_stpcnt_mode_t *val)
+int32_t lis2dux12_get_stpcnt_mode(const stmdev_ctx_t *ctx, lis2dux12_stpcnt_mode_t *val)
 {
   lis2dux12_emb_func_en_a_t emb_func_en_a = {0};
   lis2dux12_emb_func_fifo_en_t emb_func_fifo_en = {0};
   lis2dux12_pedo_cmd_reg_t pedo_cmd_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&emb_func_fifo_en, 1);
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
-  ret += lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_CMD_REG,
-                              (uint8_t *)&pedo_cmd_reg, 1);
+  ret += lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_CMD_REG, (uint8_t *)&pedo_cmd_reg, 1);
 
   if (ret == 0)
   {
@@ -2193,14 +2099,14 @@ int32_t lis2dux12_stpcnt_mode_get(const stmdev_ctx_t *ctx, lis2dux12_stpcnt_mode
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_steps_get(const stmdev_ctx_t *ctx, uint16_t *val)
+int32_t lis2dux12_get_stpcnt_steps(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2] = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_STEP_COUNTER_L, &buff[0], 2);
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   if (ret == 0)
   {
@@ -2210,12 +2116,12 @@ int32_t lis2dux12_stpcnt_steps_get(const stmdev_ctx_t *ctx, uint16_t *val)
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_rst_step_set(const stmdev_ctx_t *ctx)
+int32_t lis2dux12_set_stpcnt_rst_step(const stmdev_ctx_t *ctx)
 {
   lis2dux12_emb_func_src_t emb_func_src = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_SRC, (uint8_t *)&emb_func_src, 1);
@@ -2226,30 +2132,28 @@ int32_t lis2dux12_stpcnt_rst_step_set(const stmdev_ctx_t *ctx)
     ret += lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_SRC, (uint8_t *)&emb_func_src, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_debounce_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_stpcnt_debounce(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_pedo_deb_steps_conf_t pedo_deb_steps_conf = {0};
   int32_t ret = 0;
 
   pedo_deb_steps_conf.deb_step = val;
-  ret = lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_DEB_STEPS_CONF,
-                              (uint8_t *)&pedo_deb_steps_conf, 1);
+  ret = lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_DEB_STEPS_CONF, (uint8_t *)&pedo_deb_steps_conf, 1);
 
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_debounce_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_stpcnt_debounce(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_pedo_deb_steps_conf_t pedo_deb_steps_conf = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_DEB_STEPS_CONF,
-                             (uint8_t *)&pedo_deb_steps_conf, 1);
+  ret = lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_DEB_STEPS_CONF, (uint8_t *)&pedo_deb_steps_conf, 1);
   if (ret == 0)
   {
     *val = pedo_deb_steps_conf.deb_step;
@@ -2258,7 +2162,7 @@ int32_t lis2dux12_stpcnt_debounce_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_period_set(const stmdev_ctx_t *ctx, uint16_t val)
+int32_t lis2dux12_set_stpcnt_period(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2] = {0};
   int32_t ret = 0;
@@ -2266,19 +2170,17 @@ int32_t lis2dux12_stpcnt_period_set(const stmdev_ctx_t *ctx, uint16_t val)
   buff[1] = (uint8_t)(val / 256U);
   buff[0] = (uint8_t)(val - (buff[1] * 256U));
 
-  ret = lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_SC_DELTAT_L,
-                              (uint8_t *)buff, 2);
+  ret = lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_SC_DELTAT_L, (uint8_t *)buff, 2);
 
   return ret;
 }
 
-int32_t lis2dux12_stpcnt_period_get(const stmdev_ctx_t *ctx, uint16_t *val)
+int32_t lis2dux12_get_stpcnt_period(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2] = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_SC_DELTAT_L,
-                             (uint8_t *)buff, 2);
+  ret = lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_PEDO_SC_DELTAT_L, (uint8_t *)buff, 2);
   if (ret == 0)
   {
     *val = (uint16_t)(buff[0] | ((uint16_t)buff[1] << 8));
@@ -2287,17 +2189,14 @@ int32_t lis2dux12_stpcnt_period_get(const stmdev_ctx_t *ctx, uint16_t *val)
   return ret;
 }
 
-int32_t lis2dux12_smart_power_set(const stmdev_ctx_t *ctx, lis2dux12_smart_power_cfg_t val)
+int32_t lis2dux12_set_smart_power(const stmdev_ctx_t *ctx, lis2dux12_smart_power_cfg_t val)
 {
   lis2dux12_ctrl1_t ctrl1 = {0};
   lis2dux12_smart_power_ctrl_t smart_power_ctrl = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_CTRL1, (uint8_t *)&ctrl1, 1);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
   ctrl1.smart_power_en = val.enable;
   ret += lis2dux12_write_reg(ctx, LIS2DUX12_CTRL1, (uint8_t *)&ctrl1, 1);
 
@@ -2309,13 +2208,12 @@ int32_t lis2dux12_smart_power_set(const stmdev_ctx_t *ctx, lis2dux12_smart_power
 
   smart_power_ctrl.smart_power_ctrl_win = val.window;
   smart_power_ctrl.smart_power_ctrl_dur = val.duration;
-  ret += lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_SMART_POWER_CTRL,
-                               (uint8_t *)&smart_power_ctrl, 1);
+  ret += lis2dux12_ln_pg_write(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_SMART_POWER_CTRL, (uint8_t *)&smart_power_ctrl, 1);
 
   return ret;
 }
 
-int32_t lis2dux12_smart_power_get(const stmdev_ctx_t *ctx, lis2dux12_smart_power_cfg_t *val)
+int32_t lis2dux12_get_smart_power(const stmdev_ctx_t *ctx, lis2dux12_smart_power_cfg_t *val)
 {
   lis2dux12_ctrl1_t ctrl1 = {0};
   lis2dux12_smart_power_ctrl_t smart_power_ctrl = {0};
@@ -2323,8 +2221,7 @@ int32_t lis2dux12_smart_power_get(const stmdev_ctx_t *ctx, lis2dux12_smart_power
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_CTRL1, (uint8_t *)&ctrl1, 1);
 
-  ret += lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_SMART_POWER_CTRL,
-                              (uint8_t *)&smart_power_ctrl, 1);
+  ret += lis2dux12_ln_pg_read(ctx, LIS2DUX12_EMB_ADV_PG_0 + LIS2DUX12_SMART_POWER_CTRL, (uint8_t *)&smart_power_ctrl, 1);
 
   if (ret == 0)
   {
@@ -2336,12 +2233,12 @@ int32_t lis2dux12_smart_power_get(const stmdev_ctx_t *ctx, lis2dux12_smart_power
   return ret;
 }
 
-int32_t lis2dux12_tilt_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_tilt_mode(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_emb_func_en_a_t emb_func_en_a = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   if (ret == 0)
   {
@@ -2349,34 +2246,34 @@ int32_t lis2dux12_tilt_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
     ret += lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_tilt_mode_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_tilt_mode(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_emb_func_en_a_t emb_func_en_a = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   if (ret == 0)
   {
     *val = emb_func_en_a.tilt_en;
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_sigmot_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_sigmot_mode(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_emb_func_en_a_t emb_func_en_a = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   if (ret == 0)
   {
@@ -2384,29 +2281,29 @@ int32_t lis2dux12_sigmot_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
     ret += lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_sigmot_mode_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_sigmot_mode(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_emb_func_en_a_t emb_func_en_a = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_A, (uint8_t *)&emb_func_en_a, 1);
   if (ret == 0)
   {
     *val = emb_func_en_a.sign_motion_en;
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_ff_duration_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_ff_duration(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_wake_up_dur_t wake_up_dur = {0};
   lis2dux12_free_fall_t free_fall = {0};
@@ -2430,7 +2327,7 @@ int32_t lis2dux12_ff_duration_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-int32_t lis2dux12_ff_duration_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_ff_duration(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_wake_up_dur_t wake_up_dur = {0};
   lis2dux12_free_fall_t free_fall = {0};
@@ -2447,7 +2344,7 @@ int32_t lis2dux12_ff_duration_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-int32_t lis2dux12_ff_thresholds_set(const stmdev_ctx_t *ctx, lis2dux12_ff_thresholds_t val)
+int32_t lis2dux12_set_ff_thresholds(const stmdev_ctx_t *ctx, lis2dux12_ff_thresholds_t val)
 {
   lis2dux12_free_fall_t free_fall = {0};
   int32_t ret = 0;
@@ -2462,17 +2359,14 @@ int32_t lis2dux12_ff_thresholds_set(const stmdev_ctx_t *ctx, lis2dux12_ff_thresh
   return ret;
 }
 
-int32_t lis2dux12_ff_thresholds_get(const stmdev_ctx_t *ctx, lis2dux12_ff_thresholds_t *val)
+int32_t lis2dux12_get_ff_thresholds(const stmdev_ctx_t *ctx, lis2dux12_ff_thresholds_t *val)
 {
   lis2dux12_free_fall_t free_fall = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_FREE_FALL, (uint8_t *)&free_fall, 1);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   switch (free_fall.ff_ths)
   {
@@ -2515,7 +2409,7 @@ int32_t lis2dux12_ff_thresholds_get(const stmdev_ctx_t *ctx, lis2dux12_ff_thresh
   return ret;
 }
 
-int32_t lis2dux12_sixd_config_set(const stmdev_ctx_t *ctx, lis2dux12_sixd_config_t val)
+int32_t lis2dux12_set_sixd_config(const stmdev_ctx_t *ctx, lis2dux12_sixd_config_t val)
 {
   lis2dux12_sixd_t sixd = {0};
   int32_t ret = 0;
@@ -2532,16 +2426,13 @@ int32_t lis2dux12_sixd_config_set(const stmdev_ctx_t *ctx, lis2dux12_sixd_config
   return ret;
 }
 
-int32_t lis2dux12_sixd_config_get(const stmdev_ctx_t *ctx, lis2dux12_sixd_config_t *val)
+int32_t lis2dux12_get_sixd_config(const stmdev_ctx_t *ctx, lis2dux12_sixd_config_t *val)
 {
   lis2dux12_sixd_t sixd = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_SIXD, (uint8_t *)&sixd, 1);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   val->mode = (lis2dux12_mode_t)sixd.d4d_en;
 
@@ -2571,7 +2462,7 @@ int32_t lis2dux12_sixd_config_get(const stmdev_ctx_t *ctx, lis2dux12_sixd_config
   return ret;
 }
 
-int32_t lis2dux12_wakeup_config_set(const stmdev_ctx_t *ctx, lis2dux12_wakeup_config_t val)
+int32_t lis2dux12_set_wakeup_config(const stmdev_ctx_t *ctx, lis2dux12_wakeup_config_t val)
 {
   lis2dux12_wake_up_ths_t wup_ths = {0};
   lis2dux12_wake_up_dur_t wup_dur = {0};
@@ -2623,7 +2514,7 @@ int32_t lis2dux12_wakeup_config_set(const stmdev_ctx_t *ctx, lis2dux12_wakeup_co
   return ret;
 }
 
-int32_t lis2dux12_wakeup_config_get(const stmdev_ctx_t *ctx, lis2dux12_wakeup_config_t *val)
+int32_t lis2dux12_get_wakeup_config(const stmdev_ctx_t *ctx, lis2dux12_wakeup_config_t *val)
 {
   lis2dux12_wake_up_ths_t wup_ths = {0};
   lis2dux12_wake_up_dur_t wup_dur = {0};
@@ -2674,7 +2565,7 @@ int32_t lis2dux12_wakeup_config_get(const stmdev_ctx_t *ctx, lis2dux12_wakeup_co
   return ret;
 }
 
-int32_t lis2dux12_tap_config_set(const stmdev_ctx_t *ctx, lis2dux12_tap_config_t val)
+int32_t lis2dux12_set_tap_config(const stmdev_ctx_t *ctx, lis2dux12_tap_config_t val)
 {
   lis2dux12_tap_cfg0_t tap_cfg0 = {0};
   lis2dux12_tap_cfg1_t tap_cfg1 = {0};
@@ -2724,7 +2615,7 @@ int32_t lis2dux12_tap_config_set(const stmdev_ctx_t *ctx, lis2dux12_tap_config_t
   return ret;
 }
 
-int32_t lis2dux12_tap_config_get(const stmdev_ctx_t *ctx, lis2dux12_tap_config_t *val)
+int32_t lis2dux12_get_tap_config(const stmdev_ctx_t *ctx, lis2dux12_tap_config_t *val)
 {
   lis2dux12_tap_cfg0_t tap_cfg0 = {0};
   lis2dux12_tap_cfg1_t tap_cfg1 = {0};
@@ -2765,7 +2656,7 @@ int32_t lis2dux12_tap_config_get(const stmdev_ctx_t *ctx, lis2dux12_tap_config_t
   return ret;
 }
 
-int32_t lis2dux12_timestamp_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_timestamp(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_interrupt_cfg_t int_cfg = {0};
   int32_t ret = 0;
@@ -2781,7 +2672,7 @@ int32_t lis2dux12_timestamp_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-int32_t lis2dux12_timestamp_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_timestamp(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_interrupt_cfg_t int_cfg = {0};
   int32_t ret = 0;
@@ -2795,16 +2686,13 @@ int32_t lis2dux12_timestamp_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-int32_t lis2dux12_timestamp_raw_get(const stmdev_ctx_t *ctx, uint32_t *val)
+int32_t lis2dux12_get_timestamp_raw(const stmdev_ctx_t *ctx, uint32_t *val)
 {
   uint8_t buff[4] = {0};
   int32_t ret = 0;
 
   ret = lis2dux12_read_reg(ctx, LIS2DUX12_TIMESTAMP0, buff, 4);
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret;}
   *val = buff[3];
   *val = (*val * 256U) +  buff[2];
   *val = (*val * 256U) +  buff[1];
@@ -2813,13 +2701,13 @@ int32_t lis2dux12_timestamp_raw_get(const stmdev_ctx_t *ctx, uint32_t *val)
   return ret;
 }
 
-int32_t lis2dux12_long_cnt_flag_data_ready_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_long_cnt_flag_data_ready(const stmdev_ctx_t *ctx,
                                                uint8_t *val)
 {
   lis2dux12_emb_func_status_t emb_func_status = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_STATUS,
                             (uint8_t *)&emb_func_status, 1);
   if (ret == 0)
@@ -2827,17 +2715,17 @@ int32_t lis2dux12_long_cnt_flag_data_ready_get(const stmdev_ctx_t *ctx,
     *val = emb_func_status.is_fsm_lc;
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_emb_fsm_en_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_emb_fsm_en(const stmdev_ctx_t *ctx, uint8_t val)
 {
   int32_t ret = 0;
 
   lis2dux12_emb_func_en_b_t emb_func_en_b;
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_B,
                             (uint8_t *)&emb_func_en_b, 1);
   if (ret == 0)
@@ -2848,17 +2736,17 @@ int32_t lis2dux12_emb_fsm_en_set(const stmdev_ctx_t *ctx, uint8_t val)
                                (uint8_t *)&emb_func_en_b, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_emb_fsm_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_emb_fsm_en(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   int32_t ret = 0;
 
   lis2dux12_emb_func_en_b_t emb_func_en_b;
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_EN_B,
                             (uint8_t *)&emb_func_en_b, 1);
   if (ret == 0)
@@ -2866,18 +2754,18 @@ int32_t lis2dux12_emb_fsm_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
     *val = emb_func_en_b.fsm_en;
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_enable_set(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_set_fsm_enable(const stmdev_ctx_t *ctx,
                                  lis2dux12_emb_fsm_enable_t *val)
 {
   lis2dux12_emb_func_en_b_t emb_func_en_b = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
@@ -2909,17 +2797,17 @@ int32_t lis2dux12_fsm_enable_set(const stmdev_ctx_t *ctx,
                                (uint8_t *)&emb_func_en_b, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_enable_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_fsm_enable(const stmdev_ctx_t *ctx,
                                  lis2dux12_emb_fsm_enable_t *val)
 {
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
@@ -2927,17 +2815,17 @@ int32_t lis2dux12_fsm_enable_get(const stmdev_ctx_t *ctx,
                              (uint8_t *)&val->fsm_enable, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_long_cnt_set(const stmdev_ctx_t *ctx, uint16_t val)
+int32_t lis2dux12_set_long_cnt(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2] = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
@@ -2946,17 +2834,17 @@ int32_t lis2dux12_long_cnt_set(const stmdev_ctx_t *ctx, uint16_t val)
     ret = lis2dux12_write_reg(ctx, LIS2DUX12_FSM_LONG_COUNTER_L, buff, 2);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_long_cnt_get(const stmdev_ctx_t *ctx, uint16_t *val)
+int32_t lis2dux12_get_long_cnt(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2] = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
@@ -2964,41 +2852,41 @@ int32_t lis2dux12_long_cnt_get(const stmdev_ctx_t *ctx, uint16_t *val)
     *val = (uint16_t)(buff[0] | ((uint16_t)buff[1] << 8));
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_status_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_fsm_status(const stmdev_ctx_t *ctx,
                                  lis2dux12_fsm_status_mainpage_t *val)
 {
   return lis2dux12_read_reg(ctx, LIS2DUX12_FSM_STATUS_MAINPAGE,
                             (uint8_t *) val, 1);
 }
 
-int32_t lis2dux12_fsm_out_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_fsm_out(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_FSM_OUTS1, val, 8);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_data_rate_set(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_set_fsm_data_rate(const stmdev_ctx_t *ctx,
                                     lis2dux12_fsm_val_odr_t val)
 {
   lis2dux12_fsm_odr_t fsm_odr_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_FSM_ODR,
                             (uint8_t *)&fsm_odr_reg, 1);
   if (ret == 0)
@@ -3008,25 +2896,22 @@ int32_t lis2dux12_fsm_data_rate_set(const stmdev_ctx_t *ctx,
                                (uint8_t *)&fsm_odr_reg, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_data_rate_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_fsm_data_rate(const stmdev_ctx_t *ctx,
                                     lis2dux12_fsm_val_odr_t *val)
 {
   lis2dux12_fsm_odr_t fsm_odr_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_FSM_ODR, (uint8_t *)&fsm_odr_reg, 1);
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
-  if (ret != 0)
-  {
-    return ret;
-  }
+  if (ret != 0) { return ret; }
 
   switch (fsm_odr_reg.fsm_odr)
   {
@@ -3066,12 +2951,12 @@ int32_t lis2dux12_fsm_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_fsm_init_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_fsm_init(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_emb_func_init_b_t emb_func_init_b = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_INIT_B,
                             (uint8_t *)&emb_func_init_b, 1);
 
@@ -3083,17 +2968,17 @@ int32_t lis2dux12_fsm_init_set(const stmdev_ctx_t *ctx, uint8_t val)
                                (uint8_t *)&emb_func_init_b, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_init_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_fsm_init(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_emb_func_init_b_t emb_func_init_b = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_INIT_B,
                             (uint8_t *)&emb_func_init_b, 1);
   if (ret == 0)
@@ -3101,17 +2986,17 @@ int32_t lis2dux12_fsm_init_get(const stmdev_ctx_t *ctx, uint8_t *val)
     *val = emb_func_init_b.fsm_init;
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_fifo_en_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_fsm_fifo_en(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_emb_func_fifo_en_t fifo_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&fifo_reg, 1);
   if (ret == 0)
   {
@@ -3119,29 +3004,29 @@ int32_t lis2dux12_fsm_fifo_en_set(const stmdev_ctx_t *ctx, uint8_t val)
     ret += lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&fifo_reg, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_fsm_fifo_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_fsm_fifo_en(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_emb_func_fifo_en_t fifo_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&fifo_reg, 1);
   if (ret == 0)
   {
     *val = fifo_reg.fsm_fifo_en;
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_long_cnt_int_value_set(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_set_long_cnt_int_value(const stmdev_ctx_t *ctx,
                                          uint16_t val)
 {
   uint8_t buff[2] = {0};
@@ -3154,7 +3039,7 @@ int32_t lis2dux12_long_cnt_int_value_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_long_cnt_int_value_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_long_cnt_int_value(const stmdev_ctx_t *ctx,
                                          uint16_t *val)
 {
   uint8_t buff[2] = {0};
@@ -3169,7 +3054,7 @@ int32_t lis2dux12_long_cnt_int_value_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_fsm_programs_num_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_fsm_programs_num(const stmdev_ctx_t *ctx, uint8_t val)
 {
   int32_t ret = 0;
 
@@ -3178,7 +3063,7 @@ int32_t lis2dux12_fsm_programs_num_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-int32_t lis2dux12_fsm_programs_num_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_fsm_programs_num(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   int32_t ret = 0;
 
@@ -3188,7 +3073,7 @@ int32_t lis2dux12_fsm_programs_num_get(const stmdev_ctx_t *ctx, uint8_t *val)
 }
 
 
-int32_t lis2dux12_fsm_start_address_set(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_set_fsm_start_address(const stmdev_ctx_t *ctx,
                                         uint16_t val)
 {
   uint8_t buff[2] = {0};
@@ -3201,7 +3086,7 @@ int32_t lis2dux12_fsm_start_address_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_fsm_start_address_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_fsm_start_address(const stmdev_ctx_t *ctx,
                                         uint16_t *val)
 {
   uint8_t buff[2] = {0};
@@ -3216,13 +3101,13 @@ int32_t lis2dux12_fsm_start_address_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-int32_t lis2dux12_mlc_set(const stmdev_ctx_t *ctx, lis2dux12_mlc_mode_t val)
+int32_t lis2dux12_set_mlc(const stmdev_ctx_t *ctx, lis2dux12_mlc_mode_t val)
 {
   lis2dux12_emb_func_en_a_t emb_en_a = {0};
   lis2dux12_emb_func_en_b_t emb_en_b = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
@@ -3255,18 +3140,18 @@ int32_t lis2dux12_mlc_set(const stmdev_ctx_t *ctx, lis2dux12_mlc_mode_t val)
     }
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_mlc_get(const stmdev_ctx_t *ctx, lis2dux12_mlc_mode_t *val)
+int32_t lis2dux12_get_mlc(const stmdev_ctx_t *ctx, lis2dux12_mlc_mode_t *val)
 {
   lis2dux12_emb_func_en_a_t emb_en_a = {0};
   lis2dux12_emb_func_en_b_t emb_en_b = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
@@ -3294,41 +3179,41 @@ int32_t lis2dux12_mlc_get(const stmdev_ctx_t *ctx, lis2dux12_mlc_mode_t *val)
     }
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_mlc_status_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_mlc_status(const stmdev_ctx_t *ctx,
                                  lis2dux12_mlc_status_mainpage_t *val)
 {
   return lis2dux12_read_reg(ctx, LIS2DUX12_MLC_STATUS_MAINPAGE,
                             (uint8_t *) val, 1);
 }
 
-int32_t lis2dux12_mlc_out_get(const stmdev_ctx_t *ctx, uint8_t *buff)
+int32_t lis2dux12_get_mlc_out(const stmdev_ctx_t *ctx, uint8_t *buff)
 {
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
 
   if (ret == 0)
   {
     ret = lis2dux12_read_reg(ctx, LIS2DUX12_MLC1_SRC, buff, 4);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_mlc_data_rate_set(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_set_mlc_data_rate(const stmdev_ctx_t *ctx,
                                     lis2dux12_mlc_odr_val_t val)
 {
   lis2dux12_mlc_odr_t reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_MLC_ODR, (uint8_t *)&reg, 1);
 
   if (ret == 0)
@@ -3339,19 +3224,19 @@ int32_t lis2dux12_mlc_data_rate_set(const stmdev_ctx_t *ctx,
 
   if (ret == 0)
   {
-    ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+    ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
   }
 
   return ret;
 }
 
-int32_t lis2dux12_mlc_data_rate_get(const stmdev_ctx_t *ctx,
+int32_t lis2dux12_get_mlc_data_rate(const stmdev_ctx_t *ctx,
                                     lis2dux12_mlc_odr_val_t *val)
 {
   lis2dux12_mlc_odr_t reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_MLC_ODR, (uint8_t *)&reg, 1);
 
   if (ret == 0)
@@ -3385,17 +3270,17 @@ int32_t lis2dux12_mlc_data_rate_get(const stmdev_ctx_t *ctx,
     }
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_mlc_fifo_en_set(const stmdev_ctx_t *ctx, uint8_t val)
+int32_t lis2dux12_set_mlc_fifo_en(const stmdev_ctx_t *ctx, uint8_t val)
 {
   lis2dux12_emb_func_fifo_en_t fifo_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&fifo_reg, 1);
   if (ret == 0)
   {
@@ -3403,17 +3288,17 @@ int32_t lis2dux12_mlc_fifo_en_set(const stmdev_ctx_t *ctx, uint8_t val)
     ret += lis2dux12_write_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&fifo_reg, 1);
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
 
-int32_t lis2dux12_mlc_fifo_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
+int32_t lis2dux12_get_mlc_fifo_en(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   lis2dux12_emb_func_fifo_en_t fifo_reg = {0};
   int32_t ret = 0;
 
-  ret = lis2dux12_mem_bank_set(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
+  ret = lis2dux12_set_mem_bank(ctx, LIS2DUX12_EMBED_FUNC_MEM_BANK);
   ret += lis2dux12_read_reg(ctx, LIS2DUX12_EMB_FUNC_FIFO_EN, (uint8_t *)&fifo_reg, 1);
 
   if (ret == 0)
@@ -3421,7 +3306,7 @@ int32_t lis2dux12_mlc_fifo_en_get(const stmdev_ctx_t *ctx, uint8_t *val)
     *val = fifo_reg.mlc_fifo_en;
   }
 
-  ret += lis2dux12_mem_bank_set(ctx, LIS2DUX12_MAIN_MEM_BANK);
+  ret += lis2dux12_set_mem_bank(ctx, LIS2DUX12_MAIN_MEM_BANK);
 
   return ret;
 }
