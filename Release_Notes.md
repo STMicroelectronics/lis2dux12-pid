@@ -30,7 +30,21 @@ This directory contains the LIS2DUX12 component drivers.
 # Update history
 
 ::: {.collapse}
-<input type="checkbox" id="collapse-section25" checked aria-hidden="true">
+<input type="checkbox" id="collapse-section26" checked aria-hidden="true">
+<label for="collapse-section26" aria-hidden="true">V6.0.0 / 01-Dec-2026</label>
+<div>
+
+## Main changes
+
+- Fix MISRA errors
+- API names: move get/set suffix just after the sensor name
+- (origin/master, origin/HEAD, next/master) Fixed a typo in lis2dux12_pin_conf_t structure comment
+
+##
+
+</div>
+
+<input type="checkbox" id="collapse-section25" aria-hidden="true">
 <label for="collapse-section25" aria-hidden="true">V5.1.2 / 08-Oct-2026</label>
 <div>
 
